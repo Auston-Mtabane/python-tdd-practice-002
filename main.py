@@ -12,8 +12,17 @@ Example:
     return [0, 1, 1]
 """
 def fibonacci(n: int) -> list[int]:
+    #first 2 numbers in sequence are 0 and 1
+    if n <= 0:
+        return []
+    elif n ==1:
+        return [0]
+    sequence= [0, 1]
 
-    return []
+
+    while len(sequence) < n:
+        sequence.append(sequence[-1]+ sequence[-2])
+    return sequence
 
 
 """
@@ -25,7 +34,11 @@ Example:
     return [2, 4, 8, 22, 50, 98]
 """
 def even(nums: list[int]) -> list[int]: 
-    return []
+    evens= []
+    for n in nums:
+        if n % 2 ==0:
+            evens.append(n)
+    return sorted(evens)
 
 
 """
@@ -37,9 +50,12 @@ Example:
     return [27, 17, 3, 1]
 """
 def odd(nums: list[int]) -> list[int]:
-
-    return []
-
+    odds= []
+    for n in nums:
+        if n % 2 != 0:
+            odds.append(n)
+    sort= sorted(odds)
+    return sort.reverse()
 
 """
 This function receives a list of numbers (nums)
@@ -54,7 +70,24 @@ Example:
     sum(odd) = 4, sum(even) = 2 → returns 'Odd'
 """
 def even_vs_odd(nums: list[int]) -> str:
-    return ""
+    evens= []
+    for n in nums:
+        if n % 2 ==0:
+            evens.append(n)
+        added_evens= sum(even)
+
+    odds= []
+    for n in nums:
+        if n % 2 != 0:
+            odds.append(n)
+        added_odds= sum(odd)
+    
+    if added_evens == added_odds:
+        return "Tie"
+    elif added_evens > added_odds:
+        return "Even"
+    elif added_evens < added_odds:
+        return "Odd"
 
 
 """
@@ -70,7 +103,16 @@ Example:
     is_prime(-3) → raises ValueError
 """
 def is_prime(n):
-    return False
+
+    if n < 0:
+        raise ValueError
+    
+    if n < 2:
+        return False
+    for i in range(2, ):
+        if n % i ==0:
+            return False
+        return True
 
 
 """
