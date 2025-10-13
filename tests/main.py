@@ -12,8 +12,17 @@ Example:
     return [0, 1, 1]
 """
 def fibonacci(n: int) -> list[int]:
+    #first 2 numbers in sequence are 0 and 1
+    if n <= 0:
+        return []
+    elif n ==1:
+        return [0]
+    sequence= [0, 1]
 
-    return []
+
+    while len(sequence) < n:
+        sequence.append(sequence[-1]+ sequence[-2])
+    return sequence
 
 
 """
@@ -25,7 +34,11 @@ Example:
     return [2, 4, 8, 22, 50, 98]
 """
 def even(nums: list[int]) -> list[int]: 
-    return []
+    evens= []
+    for n in nums:
+        if n % 2 ==0:
+            evens.append(n)
+    return sorted(evens)
 
 
 """
@@ -37,9 +50,11 @@ Example:
     return [27, 17, 3, 1]
 """
 def odd(nums: list[int]) -> list[int]:
-
-    return []
-
+    odds= []
+    for n in nums:
+        if n % 2 != 0:
+            odds.append(n)
+    return sorted(odds, reverse= True)
 
 """
 This function receives a list of numbers (nums)
@@ -54,7 +69,24 @@ Example:
     sum(odd) = 4, sum(even) = 2 → returns 'Odd'
 """
 def even_vs_odd(nums: list[int]) -> str:
-    return ""
+    evens= []
+    odds= []
+
+    for n in nums:
+        if n % 2 ==0:
+            evens.append(n)
+        else:
+            odds.append(n)
+        
+    added_evens= sum(evens)
+    added_odds= sum(odds)
+    
+    if added_evens == added_odds:
+        return "Tie"
+    elif added_evens > added_odds:
+        return "Even"
+    elif added_evens < added_odds:
+        return "Odd"
 
 
 """
@@ -70,7 +102,19 @@ Example:
     is_prime(-3) → raises ValueError
 """
 def is_prime(n):
-    return False
+    if not isinstance(n, int):
+        raise ValueError
+    if n < 0:
+        raise ValueError
+    
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5)+ 1):
+        if n % i == 0:
+            return False
+        
+    return True
+#print(is_prime(10))
 
 
 """
@@ -86,4 +130,18 @@ Hint:
     - Look at the pattern of the example carefully.
 """
 def generate_email(fullname: str, year: str, campus: str) -> str:
-    return ""
+    fullname= fullname.lower().strip()
+    year= year.strip()
+    campus= campus.strip().lower()
+
+    first_part= fullname.split()
+    if len(first_part) < 2:
+        raise ValueError
+    name, surname = first_part[0], first_part[-1]
+    
+    unchanged= "@student.wethinkcode.co.za"
+    email= f"{name[:2]}{surname[:3]}{campus}{year[-3:]}{unchanged}"
+
+    return email
+
+#print(generate_email('Auston Mtabane', '2024', 'jhb'))
