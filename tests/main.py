@@ -109,10 +109,12 @@ def is_prime(n):
     
     if n < 2:
         return False
-    for i in range(2, ):
-        if n % i ==0:
+    for i in range(2, int(n ** 0.5)+ 1):
+        if n % i == 0:
             return False
-        return True
+        else:
+            return True
+#print(is_prime(10))
 
 
 """
@@ -128,4 +130,18 @@ Hint:
     - Look at the pattern of the example carefully.
 """
 def generate_email(fullname: str, year: str, campus: str) -> str:
-    return ""
+    fullname= fullname.lower().strip()
+    year= year.strip()
+    campus= campus.strip().lower()
+
+    first_part= fullname.split()
+    if len(first_part) != 2:
+        raise ValueError
+    name, surname = first_part[0], first_part[1]
+    
+    unchanged= "@student.wethinkcode.co.za"
+    email= f"{name[:2]}{surname[:3]}{campus}{year[-3:]}{unchanged}"
+
+    return email
+
+#print(generate_email('Auston Mtabane', '2024', 'jhb'))
