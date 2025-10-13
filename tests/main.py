@@ -54,8 +54,7 @@ def odd(nums: list[int]) -> list[int]:
     for n in nums:
         if n % 2 != 0:
             odds.append(n)
-    sort= sorted(odds)
-    return sort.reverse()
+    return sorted(odds, reverse= True)
 
 """
 This function receives a list of numbers (nums)
@@ -71,16 +70,16 @@ Example:
 """
 def even_vs_odd(nums: list[int]) -> str:
     evens= []
+    odds= []
+
     for n in nums:
         if n % 2 ==0:
             evens.append(n)
-        added_evens= sum(even)
-
-    odds= []
-    for n in nums:
-        if n % 2 != 0:
+        else:
             odds.append(n)
-        added_odds= sum(odd)
+        
+    added_evens= sum(evens)
+    added_odds= sum(odds)
     
     if added_evens == added_odds:
         return "Tie"
@@ -103,17 +102,18 @@ Example:
     is_prime(-3) → raises ValueError
 """
 def is_prime(n):
-
+    if not isinstance(n, int):
+        raise ValueError
     if n < 0:
         raise ValueError
     
     if n < 2:
         return False
-    for i in range(2, int(n ** 0.5)+ 1):
+    for i in range(2, int(n**0.5)+ 1):
         if n % i == 0:
             return False
-        else:
-            return True
+        
+    return True
 #print(is_prime(10))
 
 
@@ -135,9 +135,9 @@ def generate_email(fullname: str, year: str, campus: str) -> str:
     campus= campus.strip().lower()
 
     first_part= fullname.split()
-    if len(first_part) != 2:
+    if len(first_part) < 2:
         raise ValueError
-    name, surname = first_part[0], first_part[1]
+    name, surname = first_part[0], first_part[-1]
     
     unchanged= "@student.wethinkcode.co.za"
     email= f"{name[:2]}{surname[:3]}{campus}{year[-3:]}{unchanged}"
