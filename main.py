@@ -1,3 +1,5 @@
+from typing import List
+import math
 """
 The Fibonacci sequence is a series of numbers where each number 
 is the sum of the two preceding ones, starting from 0 and 1.
@@ -12,8 +14,18 @@ Example:
     return [0, 1, 1]
 """
 def fibonacci(n: int) -> list[int]:
+    if not isinstance(n, int):
+        raise ValueError("n must be int")
+    if n <= 0:
+        return []
+    seq = [0]
+    if n == 1:
+        return seq
+    seq.append(1)
+    while len(seq) < n:
+        seq.append(seq[-1] + seq[-2])
 
-    return []
+    return seq
 
 
 """
@@ -24,8 +36,9 @@ Example:
     nums = [1, 3, 2, 27, 50, 17, 8, 4, 98, 22]
     return [2, 4, 8, 22, 50, 98]
 """
-def even(nums: list[int]) -> list[int]: 
-    return []
+def even(nums: list[int]) -> list[int]:
+    ev=[ x for x in nums if isinstance(x, int) and x % 2 == 0]
+    return sorted(ev)
 
 
 """
@@ -37,8 +50,8 @@ Example:
     return [27, 17, 3, 1]
 """
 def odd(nums: list[int]) -> list[int]:
-
-    return []
+    od = [x for x in nums if isinstance(x, int) and x % 2 != 0]
+    return sorted(od, reverse=True)
 
 
 """
@@ -54,7 +67,13 @@ Example:
     sum(odd) = 4, sum(even) = 2 → returns 'Odd'
 """
 def even_vs_odd(nums: list[int]) -> str:
-    return ""
+    ev_sum = sum(even(nums))
+    od_sum = sum(odd(nums))
+    if ev_sum > od_sum:
+        return "Even"
+    if od_sum > ev_sum:
+        return "Odd"
+    return "Tie"
 
 
 """
@@ -69,8 +88,24 @@ Example:
     is_prime(10) → False
     is_prime(-3) → raises ValueError
 """
-def is_prime(n):
-    return False
+def is_prime(n)->bool:
+    if not isinstance(n,int):
+        raise ValueError("n must be an integer")
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n < 2:
+        return False
+    if n ==2:
+        return True
+    if n % 2==0:
+        return False
+    i = 3
+    limit=int(math.sqrt(n))+1
+    while i <= limit:
+        if n % i == 0:
+            return False
+        i += 2
+    return True
 
 
 """
@@ -86,4 +121,17 @@ Hint:
     - Look at the pattern of the example carefully.
 """
 def generate_email(fullname: str, year: str, campus: str) -> str:
-    return ""
+    fullname_ = fullname.split(" ")
+    year_=year[1:]
+    name=fullname_[0][:2]
+    name = name.lower()
+    surname=fullname_[-1][:3]
+    surname=surname.lower()
+    email=name + surname + campus + year_ + "@student.wethinkcode.co.za"
+    return email
+
+
+
+
+
+
